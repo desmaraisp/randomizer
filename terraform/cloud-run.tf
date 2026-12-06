@@ -45,3 +45,17 @@ resource "google_cloud_run_service_iam_binding" "allow-unanthenticated-access" {
     "allUsers"
   ]
 }
+
+data "google_project" "project" {}
+
+resource "google_cloud_run_domain_mapping" "default" {
+  name     = "randomizer.desmaraisp.com"
+  location = google_cloud_run_v2_service.default.location
+  metadata {
+    namespace = data.google_project.project.project_id
+  }
+  spec {
+    force_override = true
+    route_name     = google_cloud_run_v2_service.default.name
+  }
+}
