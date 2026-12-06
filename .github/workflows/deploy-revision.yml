@@ -7,7 +7,7 @@ on:
         type: string
         required: true
 
-  workflow_dispatch: 
+  workflow_dispatch:
     inputs:
       version_number:
         type: string
@@ -21,51 +21,57 @@ jobs:
     permissions:
       contents: write
       packages: write
-    
+
     steps:
-    - uses: actions/checkout@v7.0.1
-      with:
-        fetch-depth: 1
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 1
 
-    - uses: hashicorp/setup-terraform@v4.0.1
-      with:
-        terraform_version: "1.15.8"
+      - uses: opentofu/setup-opentofu@v2
 
-    - uses: Scalr/scalr-action@v1.5.0
-      with:
-        scalr_hostname: ${{vars.SCALR_HOSTNAME}}
-        scalr_token: ${{ secrets.SCALR_TOKEN }}
-        scalr_workspace: ${{vars.SCALR_WS}}
+      - uses: Scalr/scalr-action@v1.5.0
+        with:
+          scalr_hostname: ${{vars.SCALR_HOSTNAME}}
+          scalr_token: ${{ secrets.SCALR_TOKEN }}
+          scalr_workspace: ${{vars.SCALR_WS}}
 
-    - name: 'Authenticate to Google Cloud'
-      uses: 'google-github-actions/auth@v1.3.0'
-      with:
-        workload_identity_provider: ${{vars.WORKLOAD_ID_PROVIDER}}
-        service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
+      - name: "Authenticate to Google Cloud"
+        uses: "google-github-actions/auth@v1.3.0"
+        with:
+          project_id: ${{vars.GCP_PROJECT_ID}}
+          workload_identity_provider: ${{vars.WORKLOAD_ID_PROVIDER}}
+          service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
 
-    - name: download migration bundle from release
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: |
-        gh release download v$version \
-          --pattern "randomizer.$version.efbundle" \
-          --dir .
-        chmod +x ./randomizer.$version.efbundle
+      - name: run bootstrap infra
+        run: |
+          cd ./terraform-oidc-bootstrap/
+          tofu init
+          tofu apply -auto-approve
 
-    - name: run migration bundle
-      shell: pwsh
-      env: 
-        connection_string: ${{secrets.MIGRATOR_CONNSTRING}}
-      run: |
-        & ./randomizer.$($env:version).efbundle --connection $env:connection_string -- --DatabaseConfiguration:DatabaseProvider=PostgreSQL
+      - name: download migration bundle from release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download v$version \
+            --pattern "randomizer.$version.efbundle" \
+            --dir .
+          chmod +x ./randomizer.$version.efbundle
 
-    - name: Deploy TF infra
-      env:
-        TF_VAR_ProjectID: ${{vars.GCP_PROJECT_ID}}
-        TF_VAR_Image: ghcr.io/desmaraisp/randomizer:${{ inputs.version_number }}
-        TF_VAR_SPOTIFY_CLIENT_ID: ${{secrets.SPOTIFY_CLIENT_ID}}
-        TF_VAR_SPOTIFY_CLIENT_SECRET: ${{secrets.SPOTIFY_CLIENT_SECRET}}
-        TF_VAR_DatabaseConnectionString: ${{secrets.APP_CONNTRING}}
-      run: |
-        terraform init -backend-config="configs/prod/prod.config.remote.tfbackend"
-        terraform apply -auto-approve -var-file "./configs/prod/prod.tfvars"
+      - name: run migration bundle
+        shell: pwsh
+        env:
+          connection_string: ${{secrets.MIGRATOR_CONNSTRING}}
+        run: |
+          & ./randomizer.$($env:version).efbundle --connection $env:connection_string -- --DatabaseConfiguration:DatabaseProvider=PostgreSQL
+
+      - name: Deploy TF infra
+        env:
+          TF_VAR_project_id: ${{vars.GCP_PROJECT_ID}}
+          TF_VAR_container_image: ghcr.io/desmaraisp/randomizer:${{ inputs.version_number }}
+          TF_VAR_spotify_client_id: ${{secrets.SPOTIFY_CLIENT_ID}}
+          TF_VAR_spotify_client_secret: ${{secrets.SPOTIFY_CLIENT_SECRET}}
+          TF_VAR_database_connection_string: ${{secrets.APP_CONNTRING}}
+        run: |
+          cd terraform
+          terraform init
+          terraform apply -auto-approve

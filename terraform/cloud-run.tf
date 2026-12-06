@@ -1,19 +1,19 @@
 resource "google_cloud_run_v2_service" "default" {
   name     = "randomizer-service"
-  location = var.GCPDefaultRegion
+  location = var.default_region
   ingress  = "INGRESS_TRAFFIC_ALL"
   deletion_protection = false
 
   template {
     containers {
-      image = var.Image
+      image = var.container_image
 	  env {
 		name = "DatabaseConfiguration__DatabaseProvider"
 		value = "PostgreSQl"
 	  }
       env {
         name  = "ConnectionStrings__RandomizerContext"
-        value = var.DatabaseConnectionString
+        value = var.database_connection_string
       }
 	  env {
 		name = "Authentication__FirebaseProjectId"
@@ -21,11 +21,11 @@ resource "google_cloud_run_v2_service" "default" {
 	  }
       env {
         name  = "RemotePlaylistsService__SpotifyClientId"
-        value = var.SPOTIFY_CLIENT_ID
+        value = var.spotify_client_id
       }
       env {
         name  = "RemotePlaylistsService__SpotifyClientSecret"
-        value = var.SPOTIFY_CLIENT_SECRET
+        value = var.spotify_client_secret
       }
       env {
         name  = " RemotePlaylistsService__YoutubeApiKey"

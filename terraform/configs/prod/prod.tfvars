@@ -1,2 +1,0 @@
-GCPProjectId="Randomizer"
-EnvironmentName="prod"

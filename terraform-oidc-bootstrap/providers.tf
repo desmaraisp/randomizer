@@ -1,11 +1,20 @@
 provider "google" {
-  project               = "randomizer-410617"
-  billing_project       = "randomizer-410617"
+  project               = var.project_id
+  billing_project       = var.project_id
   region                = "us-central1"
   user_project_override = true
 }
 
 terraform {
-  backend "local" {
+  backend "remote" {
+    hostname     = "desmaraisp.scalr.io"
+    organization = "randomizer"
+    workspaces {
+      name = "bootstrap"
+    }
   }
+}
+
+variable "project_id" {
+  type = string
 }

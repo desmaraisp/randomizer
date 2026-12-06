@@ -1,25 +1,22 @@
-variable "GCPDefaultRegion" {
+variable "default_region" {
   type    = string
   default = "us-central1"
 }
-variable "GCPProjectId" {
+variable "project_id" {
   type = string
 }
-variable "Image" {
+variable "container_image" {
   type = string
 }
-variable "SPOTIFY_CLIENT_ID" {
+variable "spotify_client_id" {
   type      = string
   sensitive = true
 }
-variable "SPOTIFY_CLIENT_SECRET" {
+variable "spotify_client_secret" {
   type      = string
   sensitive = true
 }
-variable "EnvironmentName" {
-  type = string
-}
-variable "DatabaseConnectionString" {
+variable "database_connection_string" {
   type = string
   sensitive = true
 }
