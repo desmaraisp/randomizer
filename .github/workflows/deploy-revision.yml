@@ -1,4 +1,4 @@
-name: Create Release
+name: Deploy revision
 
 on:
   workflow_call:
