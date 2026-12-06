@@ -21,17 +21,17 @@ resource "google_iam_workload_identity_pool_provider" "gha" {
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }
-  attribute_condition = "assertion.sub.startsWith(\"repo:desmaraisp/YoutubeMixer:ref:refs/heads/main\")"
+  attribute_condition = "assertion.sub.startsWith(\"repo:desmaraisp/randomizer:ref:refs/heads/main\")"
 }
 
 resource "google_service_account_iam_member" "gha-sa-workload" {
   service_account_id = google_service_account.gha_service_account.id
   role               = "roles/iam.workloadIdentityUser"
-  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.gha.name}/attribute.repository/desmaraisp/YoutubeMixer"
+  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.gha.name}/attribute.repository/desmaraisp/randomizer"
 }
 
 resource "google_project_iam_member" "sa-owner-role" {
-  project = "randomizer-410617"
+  project = var.project_id
   role    = "roles/owner"
   member  = "serviceAccount:${google_service_account.gha_service_account.email}"
 }

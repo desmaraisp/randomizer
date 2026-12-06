@@ -530,3 +530,4 @@ terraform/*/.terraform/
 
 **/.terraform/
 src/Randomizer.Api/wwwroot/react-app/
+scalr

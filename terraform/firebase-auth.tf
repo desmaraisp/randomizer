@@ -1,6 +1,6 @@
 resource "google_firebase_project" "default" {
   provider = google-beta
-  project  = var.GCPProjectId
+  project  = var.project_id
 
   depends_on = [google_project_service.default]
 }
@@ -8,7 +8,7 @@ resource "google_firebase_project" "default" {
 
 resource "google_firebase_web_app" "default" {
   provider = google-beta
-  project  = var.GCPProjectId
+  project  = var.project_id
 
   display_name    = "Youtube randomizer website"
   deletion_policy = "DELETE"

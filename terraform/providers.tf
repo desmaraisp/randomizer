@@ -17,18 +17,24 @@ terraform {
 
 
 provider "google" {
-  project               = var.GCPProjectId
-  billing_project       = var.GCPProjectId
-  region                = var.GCPDefaultRegion
+  project               = var.project_id
+  billing_project       = var.project_id
+  region                = var.default_region
   user_project_override = true
 }
 provider "google-beta" {
-  project               = var.GCPProjectId
-  billing_project       = var.GCPProjectId
-  region                = var.GCPDefaultRegion
+  project               = var.project_id
+  billing_project       = var.project_id
+  region                = var.default_region
   user_project_override = true
 }
 
 terraform {
-  backend "remote" {}
+  backend "remote" {
+    workspaces {
+      name = "prod"
+    }
+    hostname     = "desmaraisp.scalr.io"
+    organization = "randomizer"
+  }
 }

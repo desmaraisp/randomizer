@@ -1,3 +1,0 @@
-workspaces { name = "prod" }
-hostname     = "desmaraisp.scalr.io"
-organization = "YoutubeRandomizer"
