@@ -1,8 +1,6 @@
 resource "google_firebase_project" "default" {
   provider = google-beta
   project  = var.project_id
-
-  depends_on = [google_project_service.default]
 }
 
 
@@ -31,5 +29,8 @@ resource "google_identity_platform_config" "auth" {
       password_required = true
     }
   }
-  depends_on = [google_identity_platform_config.auth]
+  authorized_domains = [
+    "randomizer.desmaraisp.com"
+  ]
+  depends_on = [google_firebase_web_app.default]
 }
