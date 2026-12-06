@@ -1,3 +1,4 @@
 [tools]
 node = "26"
 "npm:firebase-tools" = "latest"
+terraform = "latest"

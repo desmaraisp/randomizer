@@ -1,4 +1,4 @@
-name: Deploy New Revision
+name: Create Release
 
 on:
   push:
@@ -98,16 +98,9 @@ jobs:
           --generate-notes \
           "artifacts/randomizer.$version.efbundle" \
           "artifacts/randomizer.migrations.$version.sql"
-
-
-    # - uses: Scalr/scalr-action@v1
-    #   with:
-    #     scalr_hostname: ${{vars.SCALR_HOSTNAME}}
-    #     scalr_token: ${{ secrets.SCALR_TOKEN }}
-    #     scalr_workspace: ${{vars.SCALR_WS}}
-
-    # - name: 'Authenticate to Google Cloud'
-    #   uses: 'google-github-actions/auth@v1'
-    #   with:
-    #     workload_identity_provider: ${{vars.WORKLOAD_ID_PROVIDER}}
-    #     service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
+  
+  deploy:
+    needs: [release, build-binaries]
+    uses: ./.github/workflows/deploy-revision.yml
+    with:
+      version_number: ${{needs.build-binaries.outputs.version}}
