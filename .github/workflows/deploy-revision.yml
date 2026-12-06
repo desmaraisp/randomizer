@@ -29,7 +29,7 @@ jobs:
 
       - uses: opentofu/setup-opentofu@v2.0.2
 
-      - uses: Scalr/scalr-action@v1.5.0
+      - uses: Scalr/scalr-action@v1.9.0
         with:
           scalr_hostname: ${{vars.SCALR_HOSTNAME}}
           scalr_token: ${{ secrets.SCALR_TOKEN }}

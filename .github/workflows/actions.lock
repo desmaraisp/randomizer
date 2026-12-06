@@ -14,7 +14,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'google-github-actions/auth@v1.3.0'
         - 'opentofu/setup-opentofu@v2.0.2'
-        - 'scalr/scalr-action@v1.5.0'
+        - 'scalr/scalr-action@v1.9.0'
     '.github/workflows/test-on-pr.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-dotnet@v6.1.0'
@@ -60,8 +60,8 @@ dependencies:
         commit: 'sha1-a1320f892987e89d278cc92dc5adc984fb93aca4'
         owner_id: 142061836
         repo_id: 696284666
-    'scalr/scalr-action@v1.5.0':
-        ref: 'v1.5.0'
-        commit: 'sha1-4c733082797bb784df21ec396fdb36949f6b68b6'
+    'scalr/scalr-action@v1.9.0':
+        ref: 'v1.9.0'
+        commit: 'sha1-2c5e08df132a0ded66c97eb4708bcc4eac8fc240'
         owner_id: 899603
         repo_id: 512938346
