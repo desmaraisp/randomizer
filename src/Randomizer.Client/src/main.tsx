@@ -53,6 +53,9 @@ const theme = createTheme({
 
 const queryClient = new QueryClient({
 	defaultOptions: {
+		queries: {
+			refetchOnWindowFocus: false,
+		},
 		mutations: {
 			onError: ShowError
 		}
