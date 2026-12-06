@@ -31,17 +31,17 @@ jobs:
       with:
         terraform_version: "1.15.8"
 
-    # - uses: Scalr/scalr-action@v1.5.0
-    #   with:
-    #     scalr_hostname: ${{vars.SCALR_HOSTNAME}}
-    #     scalr_token: ${{ secrets.SCALR_TOKEN }}
-    #     scalr_workspace: ${{vars.SCALR_WS}}
+    - uses: Scalr/scalr-action@v1.5.0
+      with:
+        scalr_hostname: ${{vars.SCALR_HOSTNAME}}
+        scalr_token: ${{ secrets.SCALR_TOKEN }}
+        scalr_workspace: ${{vars.SCALR_WS}}
 
-    # - name: 'Authenticate to Google Cloud'
-    #   uses: 'google-github-actions/auth@v1.3.0'
-    #   with:
-    #     workload_identity_provider: ${{vars.WORKLOAD_ID_PROVIDER}}
-    #     service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
+    - name: 'Authenticate to Google Cloud'
+      uses: 'google-github-actions/auth@v1.3.0'
+      with:
+        workload_identity_provider: ${{vars.WORKLOAD_ID_PROVIDER}}
+        service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
 
     - name: download migration bundle from release
       env:
@@ -58,3 +58,14 @@ jobs:
         connection_string: ${{secrets.MIGRATOR_CONNSTRING}}
       run: |
         & ./randomizer.$($env:version).efbundle --connection $env:connection_string -- --DatabaseConfiguration:DatabaseProvider=PostgreSQL
+
+    - name: Deploy TF infra
+      env:
+        TF_VAR_ProjectID: ${{vars.GCP_PROJECT_ID}}
+        TF_VAR_Image: ghcr.io/desmaraisp/randomizer:${{ inputs.version_number }}
+        TF_VAR_SPOTIFY_CLIENT_ID: ${{secrets.SPOTIFY_CLIENT_ID}}
+        TF_VAR_SPOTIFY_CLIENT_SECRET: ${{secrets.SPOTIFY_CLIENT_SECRET}}
+        TF_VAR_DatabaseConnectionString: ${{secrets.APP_CONNTRING}}
+      run: |
+        terraform init -backend-config="configs/prod/prod.config.remote.tfbackend"
+        terraform apply -auto-approve -var-file "./configs/prod/prod.tfvars"

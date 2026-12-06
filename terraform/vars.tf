@@ -19,3 +19,7 @@ variable "SPOTIFY_CLIENT_SECRET" {
 variable "EnvironmentName" {
   type = string
 }
+variable "DatabaseConnectionString" {
+  type = string
+  sensitive = true
+}
