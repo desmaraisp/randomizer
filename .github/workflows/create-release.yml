@@ -104,3 +104,5 @@ jobs:
     uses: ./.github/workflows/deploy-revision.yml
     with:
       version_number: ${{needs.build-binaries.outputs.version}}
+    secrets: 
+      inherit
