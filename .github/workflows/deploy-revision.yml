@@ -43,6 +43,8 @@ jobs:
           service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
 
       - name: run bootstrap infra
+        env:
+          TF_VAR_project_id: ${{vars.GCP_PROJECT_ID}}
         run: |
           cd ./terraform-oidc-bootstrap/
           tofu init
