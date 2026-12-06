@@ -19,8 +19,8 @@ jobs:
     env:
       version: ${{inputs.version_number}}
     permissions:
-      contents: write
-      packages: write
+      contents: read
+      id-token: write
 
     steps:
       - uses: actions/checkout@v7.0.1
