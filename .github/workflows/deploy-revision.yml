@@ -42,6 +42,11 @@ jobs:
           workload_identity_provider: ${{vars.WORKLOAD_ID_PROVIDER}}
           service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
 
+      - name: Get OIDC token
+        uses: github/actions-oidc-debugger@v1.0.0
+        with:
+          audience: '${{ github.server_url }}/${{ github.repository_owner }}'
+
       - name: run bootstrap infra
         env:
           TF_VAR_project_id: ${{vars.GCP_PROJECT_ID}}
