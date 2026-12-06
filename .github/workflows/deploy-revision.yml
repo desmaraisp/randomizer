@@ -31,11 +31,11 @@ jobs:
       with:
         terraform_version: "1.15.8"
 
-    - uses: Scalr/scalr-action@v1.5.0
-      with:
-        scalr_hostname: ${{vars.SCALR_HOSTNAME}}
-        scalr_token: ${{ secrets.SCALR_TOKEN }}
-        scalr_workspace: ${{vars.SCALR_WS}}
+    # - uses: Scalr/scalr-action@v1.5.0
+    #   with:
+    #     scalr_hostname: ${{vars.SCALR_HOSTNAME}}
+    #     scalr_token: ${{ secrets.SCALR_TOKEN }}
+    #     scalr_workspace: ${{vars.SCALR_WS}}
 
     - name: 'Authenticate to Google Cloud'
       uses: 'google-github-actions/auth@v1.3.0'
