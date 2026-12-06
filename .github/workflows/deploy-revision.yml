@@ -37,11 +37,11 @@ jobs:
     #     scalr_token: ${{ secrets.SCALR_TOKEN }}
     #     scalr_workspace: ${{vars.SCALR_WS}}
 
-    - name: 'Authenticate to Google Cloud'
-      uses: 'google-github-actions/auth@v1.3.0'
-      with:
-        workload_identity_provider: ${{vars.WORKLOAD_ID_PROVIDER}}
-        service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
+    # - name: 'Authenticate to Google Cloud'
+    #   uses: 'google-github-actions/auth@v1.3.0'
+    #   with:
+    #     workload_identity_provider: ${{vars.WORKLOAD_ID_PROVIDER}}
+    #     service_account: ${{vars.GCP_SERVICE_ACCOUNT}}
 
     - name: download migration bundle from release
       env:
@@ -53,7 +53,8 @@ jobs:
         chmod +x ./randomizer.$version.efbundle
 
     - name: run migration bundle
+      shell: pwsh
       env: 
         connection_string: ${{secrets.MIGRATOR_CONNSTRING}}
       run: |
-        ./randomizer.$version.efbundle --connection $connection_string -- --DatabaseConfiguration:DatabaseProvider=PostgreSQl
+        & ./randomizer.$($env:version).efbundle --connection $env:connection_string -- --DatabaseConfiguration:DatabaseProvider=PostgreSQL
