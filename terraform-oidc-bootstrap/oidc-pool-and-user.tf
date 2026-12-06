@@ -21,7 +21,7 @@ resource "google_iam_workload_identity_pool_provider" "gha" {
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }
-  attribute_condition = "assertion.sub.startsWith(\"repo:desmaraisp/randomizer:ref:refs/heads/main\")"
+  attribute_condition = "assertion.sub.startsWith(\"repo:desmaraisp/randomizer:environment:prod\")"
 }
 
 resource "google_service_account_iam_member" "gha-sa-workload" {
