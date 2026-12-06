@@ -2,12 +2,12 @@ import { browserSessionPersistence, connectAuthEmulator, getAuth, setPersistence
 import { initializeApp } from "@firebase/app";
 
 const firebaseConfig = {
-  apiKey: "your-api-key",
-  authDomain: "your-app.firebaseapp.com",
-  projectId: "your-project-id",
-  storageBucket: "your-project-id.appspot.com",
-  messagingSenderId: "your-messaging-sender-id",
-  appId: "your-app-id"
+  apiKey: "AIzaSyDJ3tcE8H3N93onJuXtE1ePvSJxVFG4h_s",
+  authDomain: "randomizer-543904.firebaseapp.com",
+  projectId: "randomizer-543904",
+  storageBucket: "randomizer-543904.firebasestorage.app",
+  messagingSenderId: "1006590524048",
+  appId: "1:1006590524048:web:44fde8ed7019f4c70c3615"
 };
 
 const app = initializeApp(firebaseConfig);
