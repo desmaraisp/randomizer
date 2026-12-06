@@ -75,5 +75,5 @@ jobs:
           TF_VAR_database_connection_string: ${{secrets.APP_CONNTRING}}
         run: |
           cd terraform
-          terraform init
-          terraform apply -auto-approve
+          tofu init
+          tofu apply -auto-approve
