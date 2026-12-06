@@ -15,13 +15,13 @@ resource "google_iam_workload_identity_pool_provider" "gha" {
   description                        = "Identity pool used by gha OIDC to login"
   attribute_mapping = {
     "google.subject"       = "assertion.sub",
-    "attribute.aud"        = "assertion.aud",
     "attribute.repository" = "assertion.repository",
+    "attribute.environment" = "assertion.environment",
   }
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }
-  attribute_condition = "assertion.sub.startsWith(\"repo:desmaraisp/randomizer:environment:prod\")"
+  attribute_condition = "assertion.repository == \"desmaraisp/randomizer\" && assertion.environment == \"prod\""
 }
 
 resource "google_service_account_iam_member" "gha-sa-workload" {
