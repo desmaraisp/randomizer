@@ -10,6 +10,16 @@ import { z } from 'zod'
 import { ShowError } from "../error-handler/error-handler";
 type RemotePlaylistModel = z.infer<typeof GetApiV1RemotePlaylistsQueryParams>
 
+const ytPlaylistIdRegex = new RegExp("PL[a-zA-Z0-9]{6,}")
+function getYTPlaylistId(string: string) {
+	const matches = ytPlaylistIdRegex.exec(string)
+	if (matches && matches.at(0) !== null) {
+		return matches.at(0)
+	}
+
+	return null;
+}
+
 
 export function RemotePlaylistImportForm() {
 	const auth = useAuth();
@@ -53,9 +63,21 @@ export function RemotePlaylistImportForm() {
 					pendingPlaylist === null ?
 						<form onSubmit={fetchForm.onSubmit(fetchFormHandler)}>
 							<Stack>
-								<TextInput label="Playlist Id" {...fetchForm.getInputProps("playlistId")} />
+								<TextInput
+									{...fetchForm.getInputProps("playlistId")}
+									onBlur={(e) => {
+										fetchForm.getInputProps("playlistId").onBlur?.(e);
+										if (fetchForm.values.musicProvider === "Youtube") {
+											const ytId = getYTPlaylistId(fetchForm.values.playlistId)
+											if (ytId) {
+												fetchForm.setFieldValue("playlistId", ytId)
+											}
+										}
+
+									}}
+									label="Playlist Id" />
 								<Select
-									clearable
+									allowDeselect={false}
 									{...fetchForm.getInputProps("musicProvider")}
 									data={Object.keys(MusicProvider)}
 								/>
