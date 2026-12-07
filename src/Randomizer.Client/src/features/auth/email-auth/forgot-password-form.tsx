@@ -1,6 +1,6 @@
 import { sendPasswordResetEmail } from "@firebase/auth"
 import { Card, Stack, TextInput, Button } from "@mantine/core"
-import { useForm } from "@mantine/form"
+import { isNotEmpty, useForm } from "@mantine/form"
 import { auth } from "../firebase-auth"
 import { notifications } from "@mantine/notifications"
 import { useDisclosure } from "@mantine/hooks"
@@ -12,7 +12,9 @@ type FormType = {
 }
 
 export function ForgotPasswordForm() {
-	const form = useForm<FormType>()
+	const form = useForm<FormType>({
+		validate: {email: isNotEmpty("Email is required")}
+	})
 	const [loading, { set }] = useDisclosure(false);
 
 	const handler = async (data: FormType) => {
@@ -40,7 +42,7 @@ export function ForgotPasswordForm() {
 		<Card withBorder>
 			<form onSubmit={form.onSubmit(handler)}>
 				<Stack>
-					<TextInput type="email" label="Email" {...form.getInputProps("email")} />
+					<TextInput autoComplete="email" type="email" label="Email" {...form.getInputProps("email")} />
 					<Button type='submit' loading={loading}>Reset Password</Button>
 				</Stack>
 			</form>

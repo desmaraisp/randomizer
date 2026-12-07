@@ -1,6 +1,6 @@
 import { signInWithEmailAndPassword } from "@firebase/auth"
 import { Card, Stack, TextInput, Button, PasswordInput } from "@mantine/core"
-import { useForm } from "@mantine/form"
+import { isNotEmpty, useForm } from "@mantine/form"
 import { auth } from "../firebase-auth"
 import { useRouter } from "@tanstack/react-router"
 import { FirebaseError } from "@firebase/app"
@@ -15,16 +15,8 @@ type FormType = {
 export function EmailSignIn() {
 	const form = useForm<FormType>({
 		validate: {
-			email: (value) => {
-				if(!value || value.length === 0) {
-					return 'Email missing'
-				}
-			},
-			password: (value) => {
-				if(!value || value.length === 0) {
-					return 'Password missing'
-				}
-			},
+			email: isNotEmpty('Email missing'),
+			password: isNotEmpty('Password missing'),
 		}
 	})
 	const router = useRouter()
@@ -64,8 +56,8 @@ export function EmailSignIn() {
 		<Card withBorder>
 			<form onSubmit={form.onSubmit(handler)}>
 				<Stack>
-					<TextInput type="email" label="Email" {...form.getInputProps("email")} />
-					<PasswordInput label="Password" {...form.getInputProps("password")} />
+					<TextInput autoComplete="email" type="email" label="Email" {...form.getInputProps("email")} />
+					<PasswordInput autoComplete="current-password" label="Password" {...form.getInputProps("password")} />
 					<Button type='submit'>Sign in</Button>
 				</Stack>
 			</form>
