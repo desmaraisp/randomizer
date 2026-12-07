@@ -1,6 +1,6 @@
 import { faFastBackward, faFastForward, faShuffle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Button, Text, Group, Stack, Paper } from "@mantine/core";
+import { Text, Group, Stack, Paper, ActionIcon } from "@mantine/core";
 import { useAuth } from "../auth/auth-provider";
 import { invalidateGetApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer, usePutApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayer, type getApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerResponseSuccess } from "../../gen";
 import { useQueryClient } from "@tanstack/react-query";
@@ -17,10 +17,10 @@ export function PlayerMenu({ data, playlistSetId }: { data: getApiV1UsersUserIdP
 			<Stack gap={0}>
 				<Text truncate ta='center'>{`(${data.data.currentTrackIndex + 1}/${data.data.tracks.length}) ${data.data.tracks[data.data.currentTrackIndex].trackName}`}</Text>
 				<Group justify="space-evenly">
-					<Button variant="transparent" onClick={async () => iterator((old) => old - 1)}>
+					<ActionIcon title="Next track" aria-label="Next track" variant="transparent" onClick={async () => iterator((old) => old - 1)}>
 						<FontAwesomeIcon icon={faFastBackward} />
-					</Button>
-					<Button variant="transparent" onClick={async () => {
+					</ActionIcon>
+					<ActionIcon title="Shuffle tracks" aria-label="Shuffle tracks" variant="transparent" onClick={async () => {
 						await mutator.mutateAsync({
 							playlistSetId: playlistSetId,
 							userId: auth?.user?.uid ?? '',
@@ -35,10 +35,10 @@ export function PlayerMenu({ data, playlistSetId }: { data: getApiV1UsersUserIdP
 						})
 					}}>
 						<FontAwesomeIcon icon={faShuffle} />
-					</Button>
-					<Button variant="transparent" onClick={async () => iterator((old) => old + 1)}>
+					</ActionIcon>
+					<ActionIcon title="Previous track" aria-label="Previous track" variant="transparent" onClick={async () => iterator((old) => old + 1)}>
 						<FontAwesomeIcon icon={faFastForward} />
-					</Button>
+					</ActionIcon>
 				</Group>
 			</Stack>
 		</Paper>
