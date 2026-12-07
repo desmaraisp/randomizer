@@ -50,7 +50,7 @@ function RootLayout() {
 				</AppShell.Main>
 			</AppShell>
 			<Group h={'30px'} justify='center' gap={30}>
-				<Anchor mx='sm' underline='never' href="https://github.com/desmaraisp/YoutubeMixer">Source code</Anchor>
+				<Anchor mx='sm' underline='never' href="https://github.com/desmaraisp/randomizer">Source code</Anchor>
 				<Anchor mx='sm' underline='never' href="https://desmaraisp.com/">About me</Anchor>
 			</Group>
 		</>
