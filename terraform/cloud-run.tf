@@ -4,6 +4,10 @@ resource "google_cloud_run_v2_service" "default" {
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = false
 
+  scaling {
+	max_instance_count = 2
+  }
+
   template {
     containers {
       ports {
