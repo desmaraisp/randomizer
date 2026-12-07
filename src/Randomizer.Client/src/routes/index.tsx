@@ -41,7 +41,7 @@ function Index() {
 			<Space h="md" />
 
 			<Text>
-				Ready to elevate your playlist game? Head over <Anchor renderRoot={(props) => <Link to="/playlists" {...props} />}>here</Anchor> to import your favorite playlist, then build your own playlist sets <Anchor renderRoot={(props) => <Link to="/playlist-sets" {...props} />}>here</Anchor>.
+				Ready to elevate your playlist game? Start by <Anchor renderRoot={(props) => <Link to="/playlists" {...props} />}>importing your favorite playlist</Anchor>, then <Anchor renderRoot={(props) => <Link to="/playlist-sets" {...props} />}>build your own playlist sets</Anchor>.
 			</Text>
 			<Space h="xl" />
 
@@ -60,7 +60,7 @@ function Index() {
 					See the <Anchor href="https://github.com/desmaraisp/YoutubeMixer">source code</Anchor>
 				</List.Item>
 				<List.Item>
-					See the <Anchor href="https://hub.docker.com/r/desmaraisp/youtube-randomizer">docker image</Anchor>
+					See the <Anchor href="https://github.com/desmaraisp/randomizer/pkgs/container/randomizer">docker image</Anchor>
 				</List.Item>
 			</List>
 		</Card></>)
