@@ -1,6 +1,6 @@
 {
-	"short_name": "YoutubeRandomizer",
-	"name": "YoutubeRandomizer",
+	"short_name": "randomizer",
+	"name": "Desmaraisp's randomizer",
 	"icons": [
 		{
 			"src": "favicon.svg",
