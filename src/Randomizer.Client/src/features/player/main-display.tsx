@@ -6,14 +6,6 @@ import { useTrackIndexIterator } from "./current-track-index-updater";
 // function spotifyPlay(emb: EmbedController) {
 // 	emb.play()
 // }
-async function youtubePlay(player: YT.Player, onEnded: () => Promise<void>) {
-	if (player.getDuration() === 0) {
-		await onEnded();
-		return
-	}
-
-	player.playVideo()
-}
 
 export function PlayerMainDisplay({ data, playlistSetId }: { data: getApiV1UsersUserIdPlaylistSetsPlaylistSetIdPlayerResponseSuccess, playlistSetId: string }) {
 	const { iterator } = useTrackIndexIterator(playlistSetId, data)
@@ -37,10 +29,8 @@ export function PlayerMainDisplay({ data, playlistSetId }: { data: getApiV1Users
 
 	return (
 		<YoutubePlayer
-			key={`${data.data.currentTrackIndex}:${currentTrack.remoteTrackId}`}
-			uri={currentTrack.remoteTrackId}
+			track={currentTrack}
 			onEnded={onEnded}
-			onReady={youtubePlay}
 		/>
 	)
 }

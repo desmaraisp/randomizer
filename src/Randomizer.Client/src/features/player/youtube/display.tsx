@@ -1,16 +1,15 @@
 import { Loader } from '@mantine/core'
 import { useEffect, useRef, useState } from 'react'
+import type { GetPlayerTrackApiModel } from '../../../gen/model';
 
 interface YoutubePlayerProps {
-	uri: string,
+	track: GetPlayerTrackApiModel,
 	onEnded?: () => Promise<void>
-	onReady?: (player: YT.Player, onEnded: () => Promise<void>) => Promise<void>
 }
 type YoutubePlayerProps2 = Required<YoutubePlayerProps>;
 
 
 let youtubeApiPromise: Promise<void> | undefined
-
 function loadYoutubeApi(): Promise<void> {
 	if (window.YT?.Player) return Promise.resolve()
 	if (youtubeApiPromise) return youtubeApiPromise
@@ -28,7 +27,7 @@ function loadYoutubeApi(): Promise<void> {
 	return youtubeApiPromise
 }
 
-export function YoutubePlayer({ uri, onEnded = async () => { }, onReady = async () => { } }: YoutubePlayerProps) {
+export function YoutubePlayer({ track, onEnded = async () => { } }: YoutubePlayerProps) {
 	const [isReady, setIsReady] = useState(false)
 
 	useEffect(() => {
@@ -42,43 +41,72 @@ export function YoutubePlayer({ uri, onEnded = async () => { }, onReady = async 
 	}
 
 
-	return <Inner uri={uri} onReady ={onReady} onEnded={onEnded} />
+	return <Inner track={track} onEnded={onEnded} />
 }
 
-function Inner({ uri, onReady, onEnded }: YoutubePlayerProps2) {
-	const ref = useRef<HTMLDivElement>(null)
-	const player = useRef<YT.Player | null>(null)
-
+function Inner({ track, onEnded }: YoutubePlayerProps2) {
+	const containerRef = useRef<HTMLDivElement>(null)
+	const playerRef = useRef<YT.Player | null>(null)
+	const [isPlayerReady, setIsPlayerReady] = useState(false)
 
 	useEffect(() => {
-		if (!ref.current)
+		if (!containerRef.current)
 			return
 
-		player.current = new window.YT.Player(ref.current, {
+		const player = new window.YT.Player(containerRef.current, {
 			width: '100%',
 			height: '100%',
-			videoId: uri,
 			host: 'https://www.youtube-nocookie.com',
 			events: {
-				onReady: async (ev) => {
-					await onReady(ev.target, onEnded)
-				},
-				onStateChange: async (ev) => {
-					if (ev.data === YT.PlayerState.ENDED) {
-						await onEnded()
-					}
+				onReady: (ev) => {
+					playerRef.current = ev.target
+					setIsPlayerReady(true)
 				}
 			}
 		})
 
-		return () => { player.current?.destroy() }
-	}, [onEnded, onReady, uri])
+		playerRef.current = player
+
+		return () => {
+			playerRef.current = null
+			player.destroy()
+		}
+	}, [])
+
+	useEffect(() => {
+		const player = playerRef.current
+		if (!player || !isPlayerReady)
+			return
+
+		if (track.trackType !== 'Youtube') {
+			player.pauseVideo()
+			return
+		}
+
+		const onStateChange = (ev: YT.OnStateChangeEvent) => {
+			if (ev.data === YT.PlayerState.ENDED) {
+				void onEnded()
+			}
+		}
+
+		const onError = () => {
+			void onEnded()
+		}
+
+		player.addEventListener('onStateChange', onStateChange)
+		player.addEventListener('onError', onError)
+		player.loadVideoById(track.remoteTrackId)
+		player.seekTo(0, true)
+		player.playVideo()
+		return () => {
+			player.removeEventListener('onStateChange', onStateChange)
+			player.removeEventListener('onError', onError)
+		}
+	}, [isPlayerReady, track, onEnded])
 
 	return (
-		<>
-			<div style={{ width: '100%', height: '100%' }}>
-				<div ref={ref} />
-			</div>
-		</>
+		<div style={{ width: '100%', height: '100%', display: track.trackType === 'Youtube' ? 'block' : 'none' }}>
+			<div ref={containerRef} />
+		</div>
 	)
 }
