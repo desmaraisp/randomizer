@@ -20,6 +20,7 @@ function loadYoutubeApi(): Promise<void> {
 		if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
 			const script = document.createElement('script')
 			script.src = 'https://www.youtube.com/iframe_api'
+			script.async = true
 			document.head.appendChild(script)
 		}
 	})
@@ -53,7 +54,7 @@ function Inner({ track, onEnded }: YoutubePlayerProps2) {
 		if (!containerRef.current)
 			return
 
-		const player = new window.YT.Player(containerRef.current, {
+		playerRef.current = new window.YT.Player(containerRef.current, {
 			width: '100%',
 			height: '100%',
 			host: 'https://www.youtube-nocookie.com',
@@ -65,11 +66,9 @@ function Inner({ track, onEnded }: YoutubePlayerProps2) {
 			}
 		})
 
-		playerRef.current = player
-
 		return () => {
+			playerRef.current?.destroy()
 			playerRef.current = null
-			player.destroy()
 		}
 	}, [])
 
