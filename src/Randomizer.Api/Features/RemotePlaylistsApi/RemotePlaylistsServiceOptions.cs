@@ -11,10 +11,18 @@ public class RemotePlaylistsServiceOptions
 	public required string SpotifyClientSecret { get; init; }
 
 	public YoutubeServiceImplementation YoutubeServiceImplementation { get; init; } = YoutubeServiceImplementation.GoogleApi;
+	public SpotifyServiceImplementation SpotifyServiceImplementation { get; init; } = SpotifyServiceImplementation.SpotifyApi;
 
 	[Required]
 	public required string YoutubeApiKey { get; init; }
 }
+
+public enum SpotifyServiceImplementation
+{
+	Fake,
+	SpotifyApi
+}
+
 
 public enum YoutubeServiceImplementation
 {

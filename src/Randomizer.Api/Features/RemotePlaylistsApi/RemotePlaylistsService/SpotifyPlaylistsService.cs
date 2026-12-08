@@ -82,3 +82,26 @@ public class SpotifyPlaylistsService(HttpClient httpClient) : IRemotePlaylistsSe
 		public required string Uri { get; init; }
 	}
 }
+
+
+
+public class FakeSpotifyPlaylistsService : IRemotePlaylistsService
+{
+	public Task<GetRemotePlaylistDto> GetPlaylistContents(string playlistId, CancellationToken cancellationToken)
+	{
+		return Task.FromResult(new GetRemotePlaylistDto
+		{
+			PlaylistName = "test playlist",
+			Tracks = [
+				new PlaylistTrack {
+					RemoteTrackId = "60nwK1iMgnFCznF6FiNfts",
+					TrackName = "test track"
+				},
+				new PlaylistTrack {
+					RemoteTrackId = "0be9hegmGLsGCw10Yf2rQq",
+					TrackName = "test track"
+				}
+			]
+		});
+	}
+}

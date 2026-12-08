@@ -31,6 +31,7 @@ internal sealed class Program
 					.AddScoped<FakeYoutubePlaylistsService>()
 					.AddScoped<YoutubePlaylistsService>()
 					.AddScoped<SpotifyPlaylistsService>()
+					.AddScoped<FakeSpotifyPlaylistsService>()
 					.AddScoped<IRemotePlaylistsServiceResolver, RemotePlaylistsServiceResolver>()
 					.AddScoped((sp) =>
 					{

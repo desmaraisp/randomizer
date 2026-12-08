@@ -20,7 +20,8 @@ public class RemotePlaylistsServiceResolver(IOptions<RemotePlaylistsServiceOptio
 		{
 			MusicProvider.Youtube when options.Value.YoutubeServiceImplementation is YoutubeServiceImplementation.GoogleApi => sp.GetRequiredService<YoutubePlaylistsService>(),
 			MusicProvider.Youtube when options.Value.YoutubeServiceImplementation is YoutubeServiceImplementation.Fake => sp.GetRequiredService<FakeYoutubePlaylistsService>(),
-			MusicProvider.Spotify => sp.GetRequiredService<SpotifyPlaylistsService>(),
+			MusicProvider.Spotify when options.Value.SpotifyServiceImplementation is SpotifyServiceImplementation.SpotifyApi => sp.GetRequiredService<SpotifyPlaylistsService>(),
+			MusicProvider.Spotify when options.Value.SpotifyServiceImplementation is SpotifyServiceImplementation.Fake => sp.GetRequiredService<FakeSpotifyPlaylistsService>(),
 			_ => throw new NotImplementedException("No playlist provider implemented")
 		};
 	}
