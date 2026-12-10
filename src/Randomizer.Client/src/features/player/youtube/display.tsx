@@ -92,9 +92,14 @@ function Inner({ track, onEnded }: YoutubePlayerProps2) {
 			void onEnded()
 		}
 
+		player.loadVideoById(track.remoteTrackId)
+		if (player.getDuration() === 0) {
+			onEnded();
+			return
+		}
+
 		player.addEventListener('onStateChange', onStateChange)
 		player.addEventListener('onError', onError)
-		player.loadVideoById(track.remoteTrackId)
 		player.seekTo(0, true)
 		player.playVideo()
 		return () => {
