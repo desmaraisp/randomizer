@@ -11,7 +11,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/desmaraisp/YoutubeMixer">
-    <img style="border-radius:10px;" src="next-app/public/favicon.svg" alt="Logo" width="120" height="120">
+    <img style="border-radius:10px;" src="src/Randomizer.Client/public/favicon.svg" alt="Logo" width="120" height="120">
   </a>
 
   <p align="center">Seamlessly merge playlists together across both spotify and youtube in one easy-to-use interface.</p>
