@@ -39,9 +39,9 @@ public class LocalPlaylistsApiController(RandomizerContext dbContext) : Controll
 	[ProducesResponseType(typeof(ProblemDetails), 401)]
 	[ProducesResponseType(typeof(ProblemDetails), 404)]
 	[ProducesResponseType(typeof(ProblemDetails), 500)]
-	public async Task<ActionResult<GetLocalPlaylistApiModel>> GetLocalPlaylist([FromRoute] string userId, [FromRoute] string playlistId)
+	public async Task<ActionResult<GetLocalPlaylistApiModel>> GetLocalPlaylist([FromRoute] string userId, [FromRoute] Guid playlistId)
 	{
-		var res = await dbContext.Playlists.Where(x => x.UserId == userId).Select(x => new GetLocalPlaylistApiModel
+		var res = await dbContext.Playlists.Where(x => x.UserId == userId && x.PlaylistId == playlistId).Select(x => new GetLocalPlaylistApiModel
 		{
 			PlaylistId = x.PlaylistId,
 			MusicProvider = x.PlaylistType,
