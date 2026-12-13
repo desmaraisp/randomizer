@@ -1,4 +1,4 @@
-import { Card, Group, Table, Text } from "@mantine/core";
+import { Card, Group, Popover, Table, Text } from "@mantine/core";
 import type { GetLocalPlaylistApiModel } from "../../gen/model";
 import { TrackLink } from "./track-link";
 import { PlaylistLink } from "./playlist-link";
@@ -13,42 +13,42 @@ export function EditPlaylist({ playlist }: { playlist: GetLocalPlaylistApiModel 
 			</Group>
 		</Card.Section>
 		<Card.Section>
-			<Table.ScrollContainer minWidth={500} type="native">
-				<Table>
-					<Table.Thead>
+			<Table style={{ tableLayout: "fixed", width: "100%" }}>
+				<Table.Thead>
+					<Table.Tr>
+						<Table.Th>Tracks</Table.Th>
+						<Table.Th w={50}>Link</Table.Th>
+						<Table.Th w={50} />
+					</Table.Tr>
+				</Table.Thead>
+				<Table.Tbody>
+					{playlist.tracks?.length === 0 ? (
 						<Table.Tr>
-							<Table.Th>Tracks</Table.Th>
-							<Table.Th>Link</Table.Th>
-							<Table.Th w={0} />
+							<Table.Td colSpan={3}>
+								<Text ta="center" c="dimmed">
+									Nothing to show here.
+								</Text>
+							</Table.Td>
 						</Table.Tr>
-					</Table.Thead>
-					<Table.Tbody>
-						{playlist.tracks?.length === 0 ? (
-							<Table.Tr>
-								<Table.Td colSpan={5}>
-									<Text ta="center" c="dimmed">
-										Nothing to show here.
-									</Text>
+					) : (
+						playlist.tracks.map(track => (
+							<Table.Tr key={track.localTrackId}>
+								<Table.Td style={{ overflow: "hidden" }}>
+									<Text truncate="end" style={{ cursor: "pointer", textOverflow: 'ellipsis' }}>{track.trackName}</Text>
+								</Table.Td>
+								<Table.Td>
+									<TrackLink remoteTrackId={track.remoteTrackId} type={playlist.musicProvider} />
+								</Table.Td>
+								<Table.Td>
+									<Group preventGrowOverflow={false} wrap="nowrap" gap={15}>
+										<TrackDeleteButton playlistId={playlist.playlistId} track={track} />
+									</Group>
 								</Table.Td>
 							</Table.Tr>
-						) : (
-							playlist.tracks.map(track => (
-								<Table.Tr key={track.localTrackId}>
-									<Table.Td><Text truncate='end' style={{ maxWidth: '30vw' }}>{track.trackName}</Text></Table.Td>
-									<Table.Td>
-										<TrackLink remoteTrackId={track.remoteTrackId} type={playlist.musicProvider} />
-									</Table.Td>
-									<Table.Td>
-										<Group preventGrowOverflow={false} wrap="nowrap" gap={15}>
-											<TrackDeleteButton playlistId={playlist.playlistId} track={track} />
-										</Group>
-									</Table.Td>
-								</Table.Tr>
-							))
-						)}
-					</Table.Tbody>
-				</Table>
-			</Table.ScrollContainer>
+						))
+					)}
+				</Table.Tbody>
+			</Table>
 		</Card.Section>
 	</Card>
 }
