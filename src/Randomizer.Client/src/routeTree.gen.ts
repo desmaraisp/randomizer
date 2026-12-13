@@ -15,10 +15,11 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as SignupVerifyRouteImport } from './routes/signup-verify'
-import { Route as AuthPlaylistsRouteImport } from './routes/_auth.playlists'
 import { Route as AuthPlaylistSetsIndexRouteImport } from './routes/_auth.playlist-sets/index'
+import { Route as AuthPlaylistsIndexRouteImport } from './routes/_auth.playlists/index'
 import { Route as AuthPlaylistSetsPlaylistSetIdIndexRouteImport } from './routes/_auth.playlist-sets/$playlistSetId/index'
 import { Route as AuthPlaylistSetsPlaylistSetIdPlayerRouteImport } from './routes/_auth.playlist-sets/$playlistSetId/player'
+import { Route as AuthPlaylistsPlaylistIdEditRouteImport } from './routes/_auth.playlists/$playlistId/edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -49,14 +50,14 @@ const SignupVerifyRoute = SignupVerifyRouteImport.update({
   path: '/signup-verify',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthPlaylistsRoute = AuthPlaylistsRouteImport.update({
-  id: '/playlists',
-  path: '/playlists',
-  getParentRoute: () => AuthRoute,
-} as any)
 const AuthPlaylistSetsIndexRoute = AuthPlaylistSetsIndexRouteImport.update({
   id: '/playlist-sets/',
   path: '/playlist-sets/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthPlaylistsIndexRoute = AuthPlaylistsIndexRouteImport.update({
+  id: '/playlists/',
+  path: '/playlists/',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthPlaylistSetsPlaylistSetIdIndexRoute =
@@ -71,6 +72,12 @@ const AuthPlaylistSetsPlaylistSetIdPlayerRoute =
     path: '/playlist-sets/$playlistSetId/player',
     getParentRoute: () => AuthRoute,
   } as any)
+const AuthPlaylistsPlaylistIdEditRoute =
+  AuthPlaylistsPlaylistIdEditRouteImport.update({
+    id: '/playlists/$playlistId/edit',
+    path: '/playlists/$playlistId/edit',
+    getParentRoute: () => AuthRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -78,9 +85,10 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/signup-verify': typeof SignupVerifyRoute
-  '/playlists': typeof AuthPlaylistsRoute
   '/playlist-sets/': typeof AuthPlaylistSetsIndexRoute
+  '/playlists/': typeof AuthPlaylistsIndexRoute
   '/playlist-sets/$playlistSetId/player': typeof AuthPlaylistSetsPlaylistSetIdPlayerRoute
+  '/playlists/$playlistId/edit': typeof AuthPlaylistsPlaylistIdEditRoute
   '/playlist-sets/$playlistSetId/': typeof AuthPlaylistSetsPlaylistSetIdIndexRoute
 }
 export interface FileRoutesByTo {
@@ -89,9 +97,10 @@ export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/signup-verify': typeof SignupVerifyRoute
-  '/playlists': typeof AuthPlaylistsRoute
   '/playlist-sets': typeof AuthPlaylistSetsIndexRoute
+  '/playlists': typeof AuthPlaylistsIndexRoute
   '/playlist-sets/$playlistSetId/player': typeof AuthPlaylistSetsPlaylistSetIdPlayerRoute
+  '/playlists/$playlistId/edit': typeof AuthPlaylistsPlaylistIdEditRoute
   '/playlist-sets/$playlistSetId': typeof AuthPlaylistSetsPlaylistSetIdIndexRoute
 }
 export interface FileRoutesById {
@@ -102,9 +111,10 @@ export interface FileRoutesById {
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/signup-verify': typeof SignupVerifyRoute
-  '/_auth/playlists': typeof AuthPlaylistsRoute
   '/_auth/playlist-sets/': typeof AuthPlaylistSetsIndexRoute
+  '/_auth/playlists/': typeof AuthPlaylistsIndexRoute
   '/_auth/playlist-sets/$playlistSetId/player': typeof AuthPlaylistSetsPlaylistSetIdPlayerRoute
+  '/_auth/playlists/$playlistId/edit': typeof AuthPlaylistsPlaylistIdEditRoute
   '/_auth/playlist-sets/$playlistSetId/': typeof AuthPlaylistSetsPlaylistSetIdIndexRoute
 }
 export interface FileRouteTypes {
@@ -115,9 +125,10 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/signup-verify'
-    | '/playlists'
     | '/playlist-sets/'
+    | '/playlists/'
     | '/playlist-sets/$playlistSetId/player'
+    | '/playlists/$playlistId/edit'
     | '/playlist-sets/$playlistSetId/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -126,9 +137,10 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/signup-verify'
-    | '/playlists'
     | '/playlist-sets'
+    | '/playlists'
     | '/playlist-sets/$playlistSetId/player'
+    | '/playlists/$playlistId/edit'
     | '/playlist-sets/$playlistSetId'
   id:
     | '__root__'
@@ -138,9 +150,10 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/signup-verify'
-    | '/_auth/playlists'
     | '/_auth/playlist-sets/'
+    | '/_auth/playlists/'
     | '/_auth/playlist-sets/$playlistSetId/player'
+    | '/_auth/playlists/$playlistId/edit'
     | '/_auth/playlist-sets/$playlistSetId/'
   fileRoutesById: FileRoutesById
 }
@@ -197,18 +210,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth/playlists': {
-      id: '/_auth/playlists'
-      path: '/playlists'
-      fullPath: '/playlists'
-      preLoaderRoute: typeof AuthPlaylistsRouteImport
-      parentRoute: typeof AuthRoute
-    }
     '/_auth/playlist-sets/': {
       id: '/_auth/playlist-sets/'
       path: '/playlist-sets'
       fullPath: '/playlist-sets/'
       preLoaderRoute: typeof AuthPlaylistSetsIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/playlists/': {
+      id: '/_auth/playlists/'
+      path: '/playlists'
+      fullPath: '/playlists/'
+      preLoaderRoute: typeof AuthPlaylistsIndexRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/playlist-sets/$playlistSetId/': {
@@ -225,21 +238,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthPlaylistSetsPlaylistSetIdPlayerRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/playlists/$playlistId/edit': {
+      id: '/_auth/playlists/$playlistId/edit'
+      path: '/playlists/$playlistId/edit'
+      fullPath: '/playlists/$playlistId/edit'
+      preLoaderRoute: typeof AuthPlaylistsPlaylistIdEditRouteImport
+      parentRoute: typeof AuthRoute
+    }
   }
 }
 
 interface AuthRouteChildren {
-  AuthPlaylistsRoute: typeof AuthPlaylistsRoute
   AuthPlaylistSetsIndexRoute: typeof AuthPlaylistSetsIndexRoute
+  AuthPlaylistsIndexRoute: typeof AuthPlaylistsIndexRoute
   AuthPlaylistSetsPlaylistSetIdPlayerRoute: typeof AuthPlaylistSetsPlaylistSetIdPlayerRoute
+  AuthPlaylistsPlaylistIdEditRoute: typeof AuthPlaylistsPlaylistIdEditRoute
   AuthPlaylistSetsPlaylistSetIdIndexRoute: typeof AuthPlaylistSetsPlaylistSetIdIndexRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
-  AuthPlaylistsRoute: AuthPlaylistsRoute,
   AuthPlaylistSetsIndexRoute: AuthPlaylistSetsIndexRoute,
+  AuthPlaylistsIndexRoute: AuthPlaylistsIndexRoute,
   AuthPlaylistSetsPlaylistSetIdPlayerRoute:
     AuthPlaylistSetsPlaylistSetIdPlayerRoute,
+  AuthPlaylistsPlaylistIdEditRoute: AuthPlaylistsPlaylistIdEditRoute,
   AuthPlaylistSetsPlaylistSetIdIndexRoute:
     AuthPlaylistSetsPlaylistSetIdIndexRoute,
 }

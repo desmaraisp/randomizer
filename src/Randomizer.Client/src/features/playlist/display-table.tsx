@@ -5,6 +5,7 @@ import { useAuth } from "../auth/auth-provider";
 import { PlaylistDeleteButton } from "./delete-button";
 import { RefreshPlaylistButton } from "./refresh-playlist-button";
 import { StatusIcon } from "./status-icon";
+import { PlaylistEditButton } from "./edit-button";
 
 export function PlaylistsDisplayTable() {
 	const auth = useAuth()
@@ -52,6 +53,7 @@ export function PlaylistsDisplayTable() {
 								</Table.Td>
 								<Table.Td>
 									<Group preventGrowOverflow={false} wrap="nowrap" gap={15}>
+										<PlaylistEditButton playlist={playlist} />
 										<RefreshPlaylistButton playlistData={playlist} />
 										<PlaylistDeleteButton playlist={playlist} />
 									</Group>
