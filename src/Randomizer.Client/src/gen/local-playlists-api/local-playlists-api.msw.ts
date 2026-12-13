@@ -14,15 +14,17 @@ import type {
 } from 'msw';
 
 import type {
+  GetLocalPlaylistApiModel,
   GetLocalPlaylistMetadataApiModel,
   UpdateLocalPlaylistApiModel
 } from '../model';
 
 import {
+  getGetApiV1UsersUserIdLocalPlaylistsPlaylistIdResponseMock,
   getGetApiV1UsersUserIdLocalPlaylistsResponseMock
 } from './local-playlists-api.faker';
 
-export { getGetApiV1UsersUserIdLocalPlaylistsResponseMock } from './local-playlists-api.faker';
+export { getGetApiV1UsersUserIdLocalPlaylistsResponseMock, getGetApiV1UsersUserIdLocalPlaylistsPlaylistIdResponseMock } from './local-playlists-api.faker';
 
 
 export const getGetApiV1UsersUserIdLocalPlaylistsMockHandler = (overrideResponse?: GetLocalPlaylistMetadataApiModel[] | ((info: Parameters<HttpResponseResolver<{ userId: string }>>[0]) => Promise<GetLocalPlaylistMetadataApiModel[]> | GetLocalPlaylistMetadataApiModel[]), options?: RequestHandlerOptions) => {
@@ -43,6 +45,18 @@ export const getPostApiV1UsersUserIdLocalPlaylistsMockHandler = (overrideRespons
 
     return new HttpResponse(null,
       { status: 201
+      })
+  }, options)
+}
+
+export const getGetApiV1UsersUserIdLocalPlaylistsPlaylistIdMockHandler = (overrideResponse?: GetLocalPlaylistApiModel | ((info: Parameters<HttpResponseResolver<{ userId: string; playlistId: string }>>[0]) => Promise<GetLocalPlaylistApiModel> | GetLocalPlaylistApiModel), options?: RequestHandlerOptions) => {
+  return http.get<{ userId: string; playlistId: string }>('*/api/v1/users/:userId/local-playlists/:playlistId', async (info: Parameters<HttpResponseResolver<{ userId: string; playlistId: string }>>[0]) => {
+
+
+    return HttpResponse.json(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getGetApiV1UsersUserIdLocalPlaylistsPlaylistIdResponseMock(),
+      { status: 200
       })
   }, options)
 }
@@ -69,6 +83,7 @@ export const getPutApiV1UsersUserIdLocalPlaylistsPlaylistIdMockHandler = (overri
 export const getLocalPlaylistsApiMock = () => [
   getGetApiV1UsersUserIdLocalPlaylistsMockHandler(),
   getPostApiV1UsersUserIdLocalPlaylistsMockHandler(),
+  getGetApiV1UsersUserIdLocalPlaylistsPlaylistIdMockHandler(),
   getDeleteApiV1UsersUserIdLocalPlaylistsPlaylistIdMockHandler(),
   getPutApiV1UsersUserIdLocalPlaylistsPlaylistIdMockHandler()
 ]

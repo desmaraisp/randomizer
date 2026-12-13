@@ -43,6 +43,25 @@ export const PostApiV1UsersUserIdLocalPlaylistsBody = /*#__PURE__*/ zod.object({
 
 export const PostApiV1UsersUserIdLocalPlaylistsResponse = /*#__PURE__*/ zod.void()
 
+export const GetApiV1UsersUserIdLocalPlaylistsPlaylistIdParams = /*#__PURE__*/ zod.object({
+  "userId": /*#__PURE__*/ zod.string(),
+  "playlistId": /*#__PURE__*/ zod.uuid()
+})
+
+export const GetApiV1UsersUserIdLocalPlaylistsPlaylistIdResponse = /*#__PURE__*/ zod.object({
+  "tracks": /*#__PURE__*/ zod.array(/*#__PURE__*/ zod.object({
+  "localTrackId": /*#__PURE__*/ zod.uuid(),
+  "remoteTrackId": /*#__PURE__*/ zod.string(),
+  "trackName": /*#__PURE__*/ zod.string()
+})),
+  "playlistId": /*#__PURE__*/ zod.uuid(),
+  "playlistName": /*#__PURE__*/ zod.string(),
+  "musicProvider": /*#__PURE__*/ zod.enum(['Youtube', 'Spotify']),
+  "trackCount": /*#__PURE__*/ zod.int(),
+  "usedByPlaylistSets": /*#__PURE__*/ zod.int(),
+  "remotePlaylistId": /*#__PURE__*/ zod.string()
+})
+
 export const DeleteApiV1UsersUserIdLocalPlaylistsPlaylistIdParams = /*#__PURE__*/ zod.object({
   "userId": /*#__PURE__*/ zod.string(),
   "playlistId": /*#__PURE__*/ zod.uuid()

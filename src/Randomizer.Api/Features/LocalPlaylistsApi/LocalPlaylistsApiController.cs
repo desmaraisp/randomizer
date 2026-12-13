@@ -33,6 +33,35 @@ public class LocalPlaylistsApiController(RandomizerContext dbContext) : Controll
 		return Ok(res);
 	}
 
+	[HttpGet("{playlistId:Guid}")]
+	[ProducesResponseType(typeof(GetLocalPlaylistApiModel), 200)]
+	[ProducesResponseType(typeof(ValidationProblemDetails), 400)]
+	[ProducesResponseType(typeof(ProblemDetails), 401)]
+	[ProducesResponseType(typeof(ProblemDetails), 404)]
+	[ProducesResponseType(typeof(ProblemDetails), 500)]
+	public async Task<ActionResult<GetLocalPlaylistApiModel>> GetLocalPlaylist([FromRoute] string userId, [FromRoute] string playlistId)
+	{
+		var res = await dbContext.Playlists.Where(x => x.UserId == userId).Select(x => new GetLocalPlaylistApiModel
+		{
+			PlaylistId = x.PlaylistId,
+			MusicProvider = x.PlaylistType,
+			PlaylistName = x.PlaylistName,
+			UsedByPlaylistSets = x.PlaylistSetPlaylistMappings.Count(),
+			Tracks = x.PlaylistTracks.Select(y => new GetPlaylistTrackApiModel
+			{
+				LocalTrackId = y.PlaylistTrackId,
+				RemoteTrackId = y.RemoteTrackId,
+				TrackName = y.TrackName
+			}).ToList(),
+			RemotePlaylistId = x.RemotePlaylistId,
+			TrackCount = x.TrackCount
+		}).SingleOrDefaultAsync(HttpContext.RequestAborted);
+
+		if(res is null) return NotFound();
+
+		return Ok(res);
+	}
+
 	[HttpDelete("{playlistId:Guid}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(typeof(ValidationProblemDetails), 400)]

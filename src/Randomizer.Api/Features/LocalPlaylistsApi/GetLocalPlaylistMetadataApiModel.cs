@@ -11,3 +11,15 @@ public class GetLocalPlaylistMetadataApiModel
 	public required int UsedByPlaylistSets { get; init; }
 	public required string RemotePlaylistId { get; init; }
 }
+
+public class GetLocalPlaylistApiModel : GetLocalPlaylistMetadataApiModel
+{
+	public required List<GetPlaylistTrackApiModel> Tracks { get; init; }
+}
+
+public record class GetPlaylistTrackApiModel
+{
+	public required Guid LocalTrackId { get; init; }
+	public required string RemoteTrackId { get; init; }
+	public required string TrackName { get; init; }
+}

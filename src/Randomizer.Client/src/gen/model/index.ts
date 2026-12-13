@@ -6,10 +6,12 @@
  */
 
 export * from './getApiV1RemotePlaylistsParams';
+export * from './getLocalPlaylistApiModel';
 export * from './getLocalPlaylistMetadataApiModel';
 export * from './getPlayerApiModel';
 export * from './getPlayerTrackApiModel';
 export * from './getPlaylistSetApiModel';
+export * from './getPlaylistTrackApiModel';
 export * from './getRemotePlaylistApiModel';
 export * from './musicProvider';
 export * from './playlistMetadata';
