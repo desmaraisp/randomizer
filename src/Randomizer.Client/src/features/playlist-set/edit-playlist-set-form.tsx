@@ -9,6 +9,7 @@ import { PlaylistSetDeleteButton } from "./playlist-set-delete-button"
 import { useRouter } from "@tanstack/react-router"
 import { ShowError } from "../error-handler/error-handler"
 import { PlaylistSetPlayButton } from "./playlist-set-play-button"
+import { WrappingText } from "../wrapping-text/wrapping-text"
 
 type SetterLambda = () => string[]
 export function EditPlaylistSetForm({ playlistSet }: { playlistSet: GetPlaylistSetApiModel }) {
@@ -87,7 +88,7 @@ function PlaylistSelect({ enabledPlaylists, playlistsSetter }: { enabledPlaylist
 								}
 							/>
 						</Table.Td>
-						<Table.Td>{x.playlistName}</Table.Td>
+						<Table.Td><WrappingText>{x.playlistName}</WrappingText></Table.Td>
 						<Table.Td>{x.trackCount}</Table.Td>
 					</Table.Tr>
 				)

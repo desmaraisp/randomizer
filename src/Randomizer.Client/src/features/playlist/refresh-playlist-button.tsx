@@ -18,7 +18,7 @@ export function RefreshPlaylistButton({ playlistData }: { playlistData: GetLocal
 				<FontAwesomeIcon icon={faRefresh} />
 			</ActionIcon>
 		</Popover.Target>
-		<Popover.Dropdown>
+		<Popover.Dropdown maw={'100vw'}>
 			<RefreshButtonDropdownInner playlistData={playlistData} cancelCallback={() => { set(false) }} />
 		</Popover.Dropdown>
 	</Popover>)
