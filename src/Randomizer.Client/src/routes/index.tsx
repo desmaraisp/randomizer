@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Anchor, Card, List, Space, Text, Title } from "@mantine/core";
+import { Anchor, List, Space, Text, Title } from "@mantine/core";
+import { GlowCard } from '../features/glow-card/glow-card';
 
 export const Route = createFileRoute('/')({
   component: Index,
@@ -9,7 +10,7 @@ export const Route = createFileRoute('/')({
 function Index() {
 	return (<>
 		<Title>About the randomizer</Title>
-		<Card withBorder>
+		<GlowCard>
 			<Text>
 				Welcome to desmaraisp&apos;s randomizer, where youtube meets spotify in perfect harmony.
 			</Text>
@@ -63,5 +64,5 @@ function Index() {
 					See the <Anchor href="https://github.com/desmaraisp/randomizer/pkgs/container/randomizer">docker image</Anchor>
 				</List.Item>
 			</List>
-		</Card></>)
+		</GlowCard></>)
 }

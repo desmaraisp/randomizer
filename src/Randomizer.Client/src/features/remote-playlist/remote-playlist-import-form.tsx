@@ -1,5 +1,5 @@
 import { schemaResolver, useForm } from "@mantine/form";
-import { Text, Button, Card, Select, Stack, TextInput } from "@mantine/core";
+import { Text, Button, Select, Stack, TextInput } from "@mantine/core";
 import { MusicProvider, type GetRemotePlaylistApiModel, type PlaylistTrackApiModel, type ProblemDetails } from "../../gen/model";
 import { getApiV1RemotePlaylists, invalidateGetApiV1UsersUserIdLocalPlaylists, usePostApiV1UsersUserIdLocalPlaylists } from "../../gen";
 import { useState } from "react";
@@ -8,6 +8,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { GetApiV1RemotePlaylistsQueryParams } from "../../gen/zod";
 import { z } from 'zod'
 import { ShowError } from "../error-handler/error-handler";
+import { GlowCard } from "../glow-card/glow-card";
 type RemotePlaylistModel = z.infer<typeof GetApiV1RemotePlaylistsQueryParams>
 
 const ytPlaylistIdRegex = new RegExp("PL[a-zA-Z0-9]{6,}")
@@ -58,7 +59,7 @@ export function RemotePlaylistImportForm() {
 
 	return (
 		<>
-			<Card withBorder>
+			<GlowCard>
 				{
 					pendingPlaylist === null ?
 						<form onSubmit={fetchForm.onSubmit(fetchFormHandler)}>
@@ -119,7 +120,7 @@ export function RemotePlaylistImportForm() {
 							}}>Accept new playlist</Button>
 						</Stack>
 				}
-			</Card>
+			</GlowCard>
 		</>
 	)
 }

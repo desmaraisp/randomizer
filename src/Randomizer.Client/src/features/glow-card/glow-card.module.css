@@ -1,0 +1,39 @@
+.fancyCard {
+  position: relative;
+  overflow: visible;
+}
+
+.fancyCard::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  z-index: -1;
+
+  background: linear-gradient(
+    45deg,
+    #ffb3ba,
+    #bae1ff,
+    #c7ceea,
+    #baffc9
+  );
+
+  background-size: 400% 400%;
+  filter: blur(20px);
+  opacity: 0.15;
+
+  animation: gradientFlow 15s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}

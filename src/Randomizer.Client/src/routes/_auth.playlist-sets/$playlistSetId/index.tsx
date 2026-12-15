@@ -1,9 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useGetApiV1UsersUserIdPlaylistSetsPlaylistSetId } from '../../../gen'
 import { useAuth } from '../../../features/auth/auth-provider'
-import { Card, Loader } from '@mantine/core'
+import { Loader } from '@mantine/core'
 import { EditPlaylistSetForm } from '../../../features/playlist-set/edit-playlist-set-form'
 import { ShowError } from '../../../features/error-handler/error-handler'
+import { GlowCard } from '../../../features/glow-card/glow-card'
 
 export const Route = createFileRoute('/_auth/playlist-sets/$playlistSetId/')({
 	component: RouteComponent,
@@ -29,9 +30,9 @@ function PlaylistSetDetails({ playlistSetId }: { playlistSetId: string }) {
 	}
 
 	if (getter.data?.status === 200) {
-		return <Card withBorder>
+		return <GlowCard>
 			<EditPlaylistSetForm playlistSet={getter.data?.data} />
-		</Card>
+		</GlowCard>
 	}
 
 	ShowError(getter.data)

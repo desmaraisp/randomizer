@@ -1,10 +1,11 @@
 import { sendPasswordResetEmail } from "@firebase/auth"
-import { Card, Stack, TextInput, Button } from "@mantine/core"
+import { Stack, TextInput, Button } from "@mantine/core"
 import { isNotEmpty, useForm } from "@mantine/form"
 import { auth } from "../firebase-auth"
 import { notifications } from "@mantine/notifications"
 import { useDisclosure } from "@mantine/hooks"
 import { ShowError } from "../../error-handler/error-handler"
+import { GlowCard } from "../../glow-card/glow-card"
 
 
 type FormType = {
@@ -39,13 +40,13 @@ export function ForgotPasswordForm() {
 	}
 
 	return (
-		<Card withBorder>
+		<GlowCard>
 			<form onSubmit={form.onSubmit(handler)}>
 				<Stack>
 					<TextInput autoComplete="email" type="email" label="Email" {...form.getInputProps("email")} />
 					<Button type='submit' loading={loading}>Reset Password</Button>
 				</Stack>
 			</form>
-		</Card>
+		</GlowCard>
 	)
 }

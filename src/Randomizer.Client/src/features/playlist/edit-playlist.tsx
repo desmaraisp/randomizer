@@ -4,9 +4,10 @@ import { TrackLink } from "./track-link";
 import { PlaylistLink } from "./playlist-link";
 import { TrackDeleteButton } from "./delete-track-button";
 import { WrappingText } from "../wrapping-text/wrapping-text";
+import { GlowCard } from "../glow-card/glow-card";
 
 export function EditPlaylist({ playlist }: { playlist: GetLocalPlaylistApiModel }) {
-	return <Card withBorder shadow="sm">
+	return <GlowCard>
 		<Card.Section withBorder p="sm">
 			<Group wrap="nowrap">
 				<WrappingText mr={"auto"}>{playlist.playlistName}</WrappingText>
@@ -51,5 +52,5 @@ export function EditPlaylist({ playlist }: { playlist: GetLocalPlaylistApiModel 
 				</Table.Tbody>
 			</Table>
 		</Card.Section>
-	</Card>
+	</GlowCard>
 }

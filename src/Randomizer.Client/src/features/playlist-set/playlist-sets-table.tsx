@@ -1,4 +1,4 @@
-import { Card, Group, Loader, Table, Text } from "@mantine/core";
+import { Box, Group, Loader, Table, Text } from "@mantine/core";
 import { useGetApiV1UsersUserIdPlaylistSets } from "../../gen";
 import { useAuth } from "../auth/auth-provider";
 import { PlaylistSetAddButton } from "./playlist-set-add-button";
@@ -7,6 +7,7 @@ import { PlaylistSetEditButton } from "./playlist-set-edit-button";
 import { ShowError } from "../error-handler/error-handler";
 import { PlaylistSetPlayButton } from "./playlist-set-play-button";
 import { WrappingText } from "../wrapping-text/wrapping-text";
+import { GlowCard } from "../glow-card/glow-card";
 
 export function PlaylistSetsTable() {
 	const auth = useAuth()
@@ -21,7 +22,8 @@ export function PlaylistSetsTable() {
 		return
 	}
 
-	return <Card withBorder style={{overflowX: 'auto'}}>
+	return <GlowCard>
+		<Box style={{ overflowX: 'auto' }}>
 			<Table>
 				<Table.Thead>
 					<Table.Tr>
@@ -60,7 +62,8 @@ export function PlaylistSetsTable() {
 					)}
 				</Table.Tbody>
 			</Table>
-	</Card>
+		</Box>
+	</GlowCard>
 }
 
 function PlaylistCountText(count: number) {

@@ -35,7 +35,7 @@ export function RefreshPlaylistForm({ newPlaylistData, currentPlaylistData, canc
 	}
 
 	return (
-		<Card withBorder>
+		<Card>
 			<form onSubmit={form.onSubmit(handler)}>
 				<Stack>
 					<Text>

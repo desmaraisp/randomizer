@@ -1,10 +1,11 @@
 import { signInWithEmailAndPassword } from "@firebase/auth"
-import { Card, Stack, TextInput, Button, PasswordInput } from "@mantine/core"
+import { Stack, TextInput, Button, PasswordInput } from "@mantine/core"
 import { isNotEmpty, useForm } from "@mantine/form"
 import { auth } from "../firebase-auth"
 import { useRouter } from "@tanstack/react-router"
 import { FirebaseError } from "@firebase/app"
 import { ShowError } from "../../error-handler/error-handler"
+import { GlowCard } from "../../glow-card/glow-card"
 
 
 type FormType = {
@@ -53,7 +54,7 @@ export function EmailSignIn() {
 	}
 
 	return (
-		<Card withBorder>
+		<GlowCard>
 			<form onSubmit={form.onSubmit(handler)}>
 				<Stack>
 					<TextInput autoComplete="email" type="email" label="Email" {...form.getInputProps("email")} />
@@ -61,6 +62,6 @@ export function EmailSignIn() {
 					<Button type='submit'>Sign in</Button>
 				</Stack>
 			</form>
-		</Card>
+		</GlowCard>
 	)
 }

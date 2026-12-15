@@ -1,9 +1,10 @@
 import { createFileRoute, redirect, useRouter } from '@tanstack/react-router'
 import { useAuth } from '../features/auth/auth-provider'
 import { sendEmailVerification, type User } from '@firebase/auth'
-import { Card, Stack, TextInput, Button } from '@mantine/core'
+import { Stack, TextInput, Button } from '@mantine/core'
 import { useCallback, useEffect } from 'react'
 import { ShowError } from '../features/error-handler/error-handler'
+import { GlowCard } from '../features/glow-card/glow-card'
 
 export const Route = createFileRoute('/signup-verify')({
 	component: RouteComponent,
@@ -70,13 +71,13 @@ function RouteComponent() {
 	}
 
 	return <>
-		<Card withBorder>
+		<GlowCard>
 			<Stack>
 				<TextInput label="Current email address" disabled value={user?.email ?? ''} />
 				<Button type='submit' onClick={() => verify(user)}>
 					(Re)send verification email
 				</Button>
 			</Stack>
-		</Card>
+		</GlowCard>
 	</>
 }
