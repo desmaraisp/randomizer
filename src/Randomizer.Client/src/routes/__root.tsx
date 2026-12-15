@@ -9,11 +9,14 @@ function RootLayout() {
 
 	return (
 		<>
-			<AppShell style={{ minHeight: 'calc(100dvh - 30px)' }} padding="xl" header={{ height: 40 }} navbar={{
-				width: 300,
+			<AppShell styles={{ main: { minHeight: 'calc(100vh - 30px)' } }} padding="xl" header={{
+				height: 40,
+			}} 
+			navbar={{
+				width: 150,
 				breakpoint: 'sm',
 				collapsed: { mobile: !opened, desktop: !opened },
-			}} footer={{ offset: true, height: 25 }}>
+			}}>
 				<AppShell.Header>
 					<Flex justify={'end'} align={'center'} gap={'lg'} style={{ height: '100%' }}>
 						<Burger
